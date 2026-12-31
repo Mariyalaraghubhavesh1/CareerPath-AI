@@ -15,6 +15,20 @@ AI-powered career guidance and skill recommendation platform built with Python a
 
 **Important:** Career matching currently uses transparent skill overlap against a small starter catalogue. It is not yet a trained ML prediction model, and its percentage is not a probability of employment or job success. Resume skill extraction is keyword-based and should be reviewed by the user.
 
+## Frontend
+
+A responsive React + TypeScript dashboard is included in `frontend/` with registration/login, skills management, career matches, skill-gap views, and PDF resume analysis UI.
+
+Run it in a second terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Set `VITE_API_URL` in a local frontend `.env` file if the API is not at `http://127.0.0.1:8000`.
+
 ## Repository structure
 
 ```text
