@@ -3,6 +3,7 @@
 Responsive React + TypeScript + Vite application for the CareerPath AI API.
 
 ## Features
+
 - Registration and login with bearer-token authentication
 - Career overview dashboard and recommendation cards
 - Add/remove personal skills
@@ -11,19 +12,17 @@ Responsive React + TypeScript + Vite application for the CareerPath AI API.
 - Responsive dark navy and green interface
 
 ## Run locally
-Start the FastAPI backend first (default: http://127.0.0.1:8000), then:
 
-```bash
-npm install
-npm run dev
-```
+Start the FastAPI backend first (default: http://127.0.0.1:8000), then run npm install and npm run dev.
 
-Open the local URL printed by Vite. To use a different backend URL, create a `.env` file:
+Open the local URL printed by Vite. To use a different backend URL, create a local .env file with VITE_API_URL=http://127.0.0.1:8000.
 
-```env
-VITE_API_URL=http://127.0.0.1:8000
-```
+Build for production with npm run build.
 
-Build for production with `npm run build`.
+## Authentication storage
 
-The frontend expects the API endpoints documented in the repository root README. Authentication is stored in browser localStorage in this starter; production deployments should review token storage and add stronger security controls.
+The frontend stores bearer tokens in browser sessionStorage, which is cleared when the browser tab/session ends. This is safer than persistent localStorage for reducing token persistence, but it is still accessible to JavaScript executing in the page. A future production upgrade should migrate to Secure, HttpOnly cookies with CSRF protection.
+
+## Deployment
+
+The frontend is deployed as a Render Static Site. Set VITE_API_URL to the deployed FastAPI base URL at build time. Keep CORS on the API restricted to the exact frontend HTTPS origin.
