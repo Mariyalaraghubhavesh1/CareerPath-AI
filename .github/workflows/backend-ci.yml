@@ -31,4 +31,5 @@ jobs:
         env:
           ENVIRONMENT: test
           DATABASE_URL: sqlite:///./test-careerpath.db
+          PYTHONPATH: .
         run: pytest -q
