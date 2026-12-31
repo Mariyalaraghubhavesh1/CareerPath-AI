@@ -27,3 +27,7 @@ class Settings(BaseSettings):
             if not self.database_url.startswith(("postgresql://", "postgresql+psycopg://")):
                 raise ValueError("Production requires PostgreSQL. SQLite is not supported in production.")
         return self
+
+
+# Shared validated settings instance imported by the application modules.
+settings = Settings()
