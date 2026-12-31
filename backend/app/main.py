@@ -4,10 +4,13 @@ from time import monotonic
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from sqlalchemy import text
 from app.api.routes import auth, careers, profile, recommendations, resumes
 from app.core.config import settings
 from app.database import Base, engine
 
+# Temporary bootstrap for this starter project. A versioned migration system is
+# still required before production schema changes; see SECURITY.md.
 Base.metadata.create_all(bind=engine)
 app = FastAPI(title=settings.app_name, version="0.1.0",
               description="Career guidance, resume skill extraction and explainable skill-gap matching API.")
@@ -21,8 +24,7 @@ app.add_middleware(
     allow_headers=["Authorization", "Content-Type"],
 )
 
-# Lightweight per-process protection for the single-instance Free deployment.
-# For multiple instances, replace this with a shared Redis-backed limiter.
+# Lightweight per-process protection for a single instance. Not distributed.
 _auth_attempts = defaultdict(deque)
 _AUTH_LIMIT = 10
 _AUTH_WINDOW_SECONDS = 60
@@ -60,5 +62,15 @@ for router in (auth.router, careers.router, profile.router, recommendations.rout
 
 @app.get("/health", tags=["system"])
 def health():
-    # Startup validation has already checked production JWT configuration.
     return {"status": "ok", "app": settings.app_name, "version": "0.1.0"}
+
+
+@app.get("/ready", tags=["system"])
+def readiness():
+    # Do not reveal connection strings or database error details in public output.
+    try:
+        with engine.connect() as connection:
+            connection.execute(text("SELECT 1"))
+    except Exception:
+        return JSONResponse(status_code=503, content={"status": "not_ready", "database": "unavailable"})
+    return {"status": "ready", "database": "connected"}
