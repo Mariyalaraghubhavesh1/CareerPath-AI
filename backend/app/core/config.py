@@ -23,6 +23,9 @@ class Settings(BaseSettings):
                 )
             if self.access_token_expire_minutes < 5 or self.access_token_expire_minutes > 120:
                 raise ValueError("Production access-token lifetime must be between 5 and 120 minutes.")
+            origins = [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
+            if not origins or any(not origin.startswith("https://") or origin == "*" for origin in origins):
+                raise ValueError("Production CORS_ORIGINS must contain only explicit HTTPS origins.")
         return self
 
 
