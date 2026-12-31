@@ -9,6 +9,8 @@ KNOWN_SKILLS = {
 
 def extract_pdf_text(content: bytes) -> str:
     with fitz.open(stream=content, filetype="pdf") as document:
+        if document.page_count > 30:
+            raise ValueError("PDF contains too many pages")
         return "\n".join(page.get_text() for page in document)
 
 def detect_skills(text: str) -> list[str]:
