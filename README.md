@@ -63,7 +63,7 @@ Set VITE_API_URL in a local frontend .env file if the API is not at http://127.0
 ## Tests
 
 Backend: from backend/, run pytest -q.
-Frontend: from frontend/, run npm ci, npm run build, and npm audit --audit-level=high.
+Frontend: from frontend/, run npm install, npm run build, and npm audit --audit-level=high.
 
 ## Roadmap
 
