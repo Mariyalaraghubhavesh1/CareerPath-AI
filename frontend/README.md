@@ -17,7 +17,7 @@ Start the FastAPI backend first (default: http://127.0.0.1:8000), then run npm i
 
 Open the local URL printed by Vite. To use a different backend URL, create a local .env file with VITE_API_URL=http://127.0.0.1:8000.
 
-Build for production with npm run build.
+Build for production with npm run build. Check installed packages with npm audit --audit-level=high.
 
 ## Authentication storage
 
