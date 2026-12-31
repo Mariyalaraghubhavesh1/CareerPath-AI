@@ -13,8 +13,8 @@ async function request(path:string, token:string, init:RequestInit={}) {
 }
 
 export default function App() {
-  const [token,setToken]=useState(localStorage.getItem("careerpath_token")||"");
-  const [user,setUser]=useState(localStorage.getItem("careerpath_user")||"");
+  const [token,setToken]=useState(sessionStorage.getItem("careerpath_token")||"");
+  const [user,setUser]=useState(sessionStorage.getItem("careerpath_user")||"");
   const [authMode,setAuthMode]=useState<"login"|"register">("register");
   const [name,setName]=useState(""); const [email,setEmail]=useState(""); const [password,setPassword]=useState("");
   const [skills,setSkills]=useState<string[]>([]); const [skillInput,setSkillInput]=useState("");
@@ -33,7 +33,7 @@ export default function App() {
     try {
       if(authMode==="register") await request("/api/v1/auth/register","",{method:"POST",body:JSON.stringify({full_name:name,email,password})});
       const result=await request("/api/v1/auth/login","",{method:"POST",body:JSON.stringify({email,password})});
-      localStorage.setItem("careerpath_token",result.access_token); localStorage.setItem("careerpath_user",authMode==="register"?name:email.split("@")[0]);
+      sessionStorage.setItem("careerpath_token",result.access_token); sessionStorage.setItem("careerpath_user",authMode==="register"?name:email.split("@")[0]);
       setUser(authMode==="register"?name:email.split("@")[0]); setToken(result.access_token); setNotice("Welcome to CareerPath AI.");
     } catch(e){setError(e instanceof Error?e.message:"Authentication failed");} finally{setBusy(false);}
   }
@@ -49,7 +49,7 @@ export default function App() {
     catch(e){setError(e instanceof Error?e.message:"Resume analysis failed");}finally{setBusy(false);}
   }
   async function openGap(item:Match){setGap(item);setActive("Skill gap");}
-  function logout(){localStorage.removeItem("careerpath_token");localStorage.removeItem("careerpath_user");setToken("");setUser("");setSkills([]);setMatches([]);setActive("Overview");}
+  function logout(){sessionStorage.removeItem("careerpath_token");sessionStorage.removeItem("careerpath_user");setToken("");setUser("");setSkills([]);setMatches([]);setActive("Overview");}
   const nav=[["Overview",LayoutDashboard],["Career paths",Compass],["My skills",Target],["Resume analysis",FileText]] as const;
 
   if(!token) return <main className="auth-shell"><div className="auth-art"><div className="brand"><span className="brand-mark"><Sparkles size={19}/></span> CareerPath <b>AI</b></div><div className="auth-copy"><span className="eyebrow">YOUR CAREER, WITH CLARITY</span><h1>Turn your skills into your <em>next opportunity.</em></h1><p>Discover career directions, understand the skills employers look for, and build a practical plan to move forward.</p><div className="auth-proof"><span><Radar size={17}/> Career matching</span><span><Activity size={17}/> Skill gap insights</span></div></div><div className="auth-bottom">A clearer path starts with knowing where you are.</div></div><section className="auth-panel"><form className="auth-card" onSubmit={authenticate}><div className="mobile-brand brand"><span className="brand-mark"><Sparkles size={19}/></span> CareerPath <b>AI</b></div><span className="eyebrow">GET STARTED</span><h2>{authMode==="register"?"Create your account":"Welcome back"}</h2><p className="muted">Sign in to explore your career dashboard.</p>{authMode==="register"&&<label>Full name<input required value={name} onChange={e=>setName(e.target.value)} placeholder="Your name"/></label>}<label>Email address<input type="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com"/></label><label>Password<input type="password" minLength={8} required value={password} onChange={e=>setPassword(e.target.value)} placeholder="At least 8 characters"/></label>{error&&<div className="alert">{error}</div>}<button className="primary full" disabled={busy}>{busy?"Please wait…":authMode==="register"?"Create account":"Sign in"} <ArrowRight size={17}/></button><p className="switch-auth">{authMode==="register"?"Already have an account?":"New to CareerPath AI?"} <button type="button" onClick={()=>{setAuthMode(authMode==="register"?"login":"register");setError("");}}>{authMode==="register"?"Sign in":"Create account"}</button></p><small className="muted">Your information is used to provide your personal career workspace.</small></form></section></main>;
