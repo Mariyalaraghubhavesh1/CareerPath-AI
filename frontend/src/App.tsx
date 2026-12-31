@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Activity, ArrowRight, BriefcaseBusiness, Check, ChevronRight, CircleUserRound, Compass, FileText, GraduationCap, LayoutDashboard, LogOut, Menu, Plus, Radar, Sparkles, Target, UploadCloud, X } from "lucide-react";
+import { Activity, ArrowRight, BriefcaseBusiness, Check, ChevronRight, Compass, FileText, GraduationCap, LayoutDashboard, LogOut, Menu, Plus, Radar, Sparkles, Target, UploadCloud, X } from "lucide-react";
 
 const API = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
 type Career = { id:string; title:string; description:string; required_skills:string[] };
