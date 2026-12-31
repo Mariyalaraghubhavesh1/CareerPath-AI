@@ -2,6 +2,11 @@ import { useEffect, useMemo, useState } from "react";
 import { Activity, ArrowRight, BriefcaseBusiness, Check, ChevronRight, Compass, FileText, GraduationCap, LayoutDashboard, LogOut, Menu, Plus, Radar, Sparkles, Target, UploadCloud, X } from "lucide-react";
 
 const API = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
+// Remove credentials left by the previous persistent localStorage session.
+if (typeof window !== "undefined") {
+  window.localStorage.removeItem("careerpath_token");
+  window.localStorage.removeItem("careerpath_user");
+}
 type Career = { id:string; title:string; description:string; required_skills:string[] };
 type Match = { career_id:string; title:string; match_score:number; matched_skills:string[]; missing_skills:string[]; explanation:string };
 
